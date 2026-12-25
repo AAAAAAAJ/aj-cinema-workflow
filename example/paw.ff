@@ -1,0 +1,8 @@
+[0:v]fps=24,split=6[aa][bb][cc][dd][ee][gg];
+[aa]trim=start_frame=18:end_frame=82,settb=1/24,setpts=N,setsar=1[a];
+[bb]trim=start_frame=82:end_frame=120,settb=1/24,setpts=N,crop=896:504:1024:506,scale=1920:1080:flags=lanczos,setsar=1[b];
+[cc]trim=start_frame=134:end_frame=157,settb=1/24,setpts=N,crop=992:558:176:522,scale=1920:1080:flags=lanczos,setsar=1[c];
+[dd]trim=start_frame=157:end_frame=212,settb=1/24,setpts=N,crop=1408:792:434:34,scale=1920:1080:flags=lanczos,setsar=1[d];
+[ee]trim=start_frame=216:end_frame=292,settb=1/24,setpts=N,setsar=1[e];
+[gg]trim=start_frame=292:end_frame=336,settb=1/24,setpts=N,crop=1280:720:130:310,scale=1920:1080:flags=lanczos,setsar=1[g];
+[a][b][c][d][e][g]concat=n=6:v=1:a=0,settb=1/24,setpts=N,format=yuv420p[paws]
